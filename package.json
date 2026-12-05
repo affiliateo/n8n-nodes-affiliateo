@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-affiliateo",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n nodes for Affiliateo: start workflows on new affiliates, sales, leads and invoices, and work with affiliates, customers, invoices, leads, support tickets and more",
 	"license": "MIT",
 	"homepage": "https://affiliateo.com/docs/api",
@@ -19,7 +19,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/affiliateo/n8n-nodes-affiliateo.git"
+		"url": "git+https://github.com/affiliateo/n8n-nodes-affiliateo.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",
