@@ -46,6 +46,9 @@ minutes after it happens):
 - **Product**: Get, Get Many
 - **Business**: Get Many
 
+Results with more than 10 fields have a **Simplify** switch, on by default, that keeps the main fields.
+Turn it off to get everything.
+
 Nothing in these nodes moves money: payouts and refunds stay in the Affiliateo dashboard.
 
 The Affiliateo node can also be used as a tool by n8n's AI Agent.
@@ -85,6 +88,10 @@ About the trigger:
 - Support: support@affiliateo.com or [affiliateo.com](https://affiliateo.com)
 
 ## Version history
+
+### 0.1.2
+
+A Simplify switch on affiliates, customers (Get), invoices, leads, members, feed posts, products and sales.
 
 ### 0.1.1
 

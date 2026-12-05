@@ -50,6 +50,7 @@ import {
 	leadFields,
 	leadOperations,
 } from './descriptions/SalesDescription';
+import { canSimplify, simplifyData, simplifyFields } from './Simplify';
 
 const seg = (value: unknown) => encodeURIComponent(String(value ?? '').trim());
 const cents = (dollars: unknown) => Math.round(Number(dollars) * 100);
@@ -123,6 +124,7 @@ export class Affiliateo implements INodeType {
 			...reviewFields,
 			...saleFields,
 			...supportTicketFields,
+			...simplifyFields,
 		],
 	};
 
@@ -224,6 +226,13 @@ export class Affiliateo implements INodeType {
 						throw new NodeOperationError(this.getNode(), `Unknown resource: ${resource}`, {
 							itemIndex: i,
 						});
+				}
+
+				if (
+					canSimplify(resource, operation) &&
+					(this.getNodeParameter('simplify', i, true) as boolean)
+				) {
+					data = simplifyData(resource, data);
 				}
 
 				returnData.push(

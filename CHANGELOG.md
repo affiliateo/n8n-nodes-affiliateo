@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+A Simplify switch on affiliates, customers (Get), invoices, leads, members, feed posts, products and sales.
+
 ## 0.1.1
 
 Published from GitHub Actions with npm provenance. No changes to the nodes.
