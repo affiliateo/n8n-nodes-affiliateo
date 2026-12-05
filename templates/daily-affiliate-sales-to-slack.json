@@ -1,0 +1,84 @@
+{
+	"name": "Daily Affiliateo affiliate sales summary in Slack",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Daily affiliate sales in Slack\n\n### How it works\nEvery morning this workflow asks Affiliateo for yesterday's affiliate sales in one app, adds them up per affiliate, and posts a short summary to a Slack channel: sales, revenue and the commission each affiliate earned.\n\n### Setup\n1. In Affiliateo, open **Settings > API** and make a **Read only** API key.\n2. In the **Get yesterday's sales** node, create a **Header Auth** credential: name `Authorization`, value `Bearer ` followed by your key.\n3. In the same node, replace `YOUR-BUSINESS` and `YOUR-APP-ID` in the URL with your business slug and app ID (both are in the Affiliateo dashboard).\n4. Connect Slack in the **Post to Slack** node and pick a channel.\n\n### Customization\n- Change the time in **Every morning**.\n- Add `refund,chargeback` to the `type` filter to count those too.",
+				"height": 520,
+				"width": 420,
+				"color": 4
+			},
+			"id": "b1a1c3d0-0001-4a00-8000-000000000001",
+			"name": "Sticky Note",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [-520, -180]
+		},
+		{
+			"parameters": {
+				"rule": { "interval": [{ "triggerAtHour": 8 }] }
+			},
+			"id": "b1a1c3d0-0002-4a00-8000-000000000002",
+			"name": "Every morning",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.2,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"url": "https://affiliateo.com/api/v1/businesses/YOUR-BUSINESS/apps/YOUR-APP-ID/affiliates/conversions",
+				"authentication": "genericCredentialType",
+				"genericAuthType": "httpHeaderAuth",
+				"sendQuery": true,
+				"queryParameters": {
+					"parameters": [
+						{ "name": "from", "value": "={{ $today.minus({ days: 1 }).toFormat('yyyy-MM-dd') }}" },
+						{ "name": "to", "value": "={{ $today.minus({ days: 1 }).toFormat('yyyy-MM-dd') }}" },
+						{ "name": "type", "value": "subscription,one_time,renewal,converted" },
+						{ "name": "limit", "value": "500" }
+					]
+				},
+				"options": {}
+			},
+			"id": "b1a1c3d0-0003-4a00-8000-000000000003",
+			"name": "Get yesterday's sales",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.2,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"jsCode": "const rows = $input.first().json.conversions ?? [];\nconst byAffiliate = {};\nfor (const row of rows) {\n  const key = row.ref_code ?? 'unknown';\n  byAffiliate[key] ??= { sales: 0, revenue: 0, commission: 0 };\n  byAffiliate[key].sales += 1;\n  byAffiliate[key].revenue += row.amount_cents_usd ?? row.amount_cents ?? 0;\n  byAffiliate[key].commission += row.commission_cents ?? 0;\n}\nconst money = (cents) => `$${(cents / 100).toFixed(2)}`;\nconst lines = Object.entries(byAffiliate)\n  .sort((a, b) => b[1].revenue - a[1].revenue)\n  .map(([ref, t]) => `- ${ref}: ${t.sales} sales, ${money(t.revenue)} revenue, ${money(t.commission)} commission`);\nconst text = lines.length\n  ? `*Affiliate sales yesterday*\\n${lines.join('\\n')}`\n  : 'No affiliate sales yesterday.';\nreturn [{ json: { text } }];"
+			},
+			"id": "b1a1c3d0-0004-4a00-8000-000000000004",
+			"name": "Add up per affiliate",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [440, 0]
+		},
+		{
+			"parameters": {
+				"select": "channel",
+				"channelId": { "__rl": true, "value": "", "mode": "list" },
+				"text": "={{ $json.text }}",
+				"otherOptions": {}
+			},
+			"id": "b1a1c3d0-0005-4a00-8000-000000000005",
+			"name": "Post to Slack",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.2,
+			"position": [660, 0]
+		}
+	],
+	"connections": {
+		"Every morning": {
+			"main": [[{ "node": "Get yesterday's sales", "type": "main", "index": 0 }]]
+		},
+		"Get yesterday's sales": {
+			"main": [[{ "node": "Add up per affiliate", "type": "main", "index": 0 }]]
+		},
+		"Add up per affiliate": { "main": [[{ "node": "Post to Slack", "type": "main", "index": 0 }]] }
+	},
+	"settings": { "executionOrder": "v1" },
+	"pinData": {}
+}
