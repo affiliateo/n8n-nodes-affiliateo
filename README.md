@@ -55,12 +55,17 @@ The Affiliateo node can also be used as a tool by n8n's AI Agent.
 
 ## Credentials
 
-1. Sign in on [affiliateo.com](https://affiliateo.com) and open **Settings**, then **API**.
-2. Generate an API key. Choose **Read & write** if the workflow makes changes (creating invoices,
-   replying to tickets), or **Read only** if it only reads.
+1. Sign in on [affiliateo.com](https://affiliateo.com), open your business dashboard, then click **API**
+   in the sidebar.
+2. Click **Generate API key**. Choose **Read & write** if the workflow uses the Affiliateo Trigger or makes
+   changes (creating invoices, replying to tickets). The trigger needs it, since it sets up a webhook.
+   Choose **Read only** only if the workflow just reads.
 3. In n8n, add an **Affiliateo API** credential and paste the key.
 
-Each Affiliateo node then asks which **Business** to use. Pick it from the list.
+One key works for every business you own. Each Affiliateo node then asks which **Business** to use.
+Pick it from the list.
+
+The full setup guide is at [affiliateo.com/docs/n8n](https://affiliateo.com/docs/n8n).
 
 ## Compatibility
 
@@ -84,10 +89,17 @@ About the trigger:
 ## Resources
 
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
+- [Affiliateo n8n setup guide](https://affiliateo.com/docs/n8n)
 - [Affiliateo API documentation](https://affiliateo.com/docs/api)
 - Support: support@affiliateo.com or [affiliateo.com](https://affiliateo.com)
 
 ## Version history
+
+### 0.1.3
+
+Fixed the steps for making an API key: it is made on the API page of the business dashboard, not in
+Settings, and the Affiliateo Trigger needs a Read & write key. The credential now links to the n8n setup
+guide.
 
 ### 0.1.2
 

@@ -13,7 +13,7 @@ export class AffiliateoApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/affiliateo.svg', dark: 'file:../icons/affiliateo.svg' };
 
-	documentationUrl = 'https://affiliateo.com/docs/api#authentication';
+	documentationUrl = 'https://affiliateo.com/docs/n8n';
 
 	properties: INodeProperties[] = [
 		{
@@ -25,7 +25,7 @@ export class AffiliateoApi implements ICredentialType {
 			default: '',
 			placeholder: 'e.g. afk_...',
 			description:
-				'Make one on affiliateo.com under Settings, then API. Choose Read & write to let n8n make changes.',
+				'Make one on affiliateo.com: open your business dashboard, then click API in the sidebar. Choose Read & write for the Affiliateo Trigger or to let n8n make changes.',
 		},
 	];
 
