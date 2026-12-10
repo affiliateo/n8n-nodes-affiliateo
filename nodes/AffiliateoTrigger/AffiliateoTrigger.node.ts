@@ -77,15 +77,6 @@ export class AffiliateoTrigger implements INodeType {
 		],
 		properties: [
 			{
-				displayName: 'Business Name or ID',
-				name: 'businessSlug',
-				type: 'options',
-				typeOptions: { loadOptionsMethod: 'getBusinessesWithAll' },
-				default: '',
-				description:
-					'Events of one business, or of every business you own. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-			},
-			{
 				displayName: 'Trigger On',
 				name: 'events',
 				type: 'multiOptions',
@@ -174,6 +165,24 @@ export class AffiliateoTrigger implements INodeType {
 				],
 				default: ['conversion.created'],
 			},
+			{
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
+				options: [
+					{
+						displayName: 'Business Name or ID',
+						name: 'businessSlug',
+						type: 'options',
+						typeOptions: { loadOptionsMethod: 'getBusinessesWithAll' },
+						default: '',
+						description:
+							'Only events of this business. Leave it out for events of every business you own. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+					},
+				],
+			},
 		],
 	};
 
@@ -202,7 +211,8 @@ export class AffiliateoTrigger implements INodeType {
 
 			async create(this: IHookFunctions): Promise<boolean> {
 				const state = this.getWorkflowStaticData('node') as WebhookState;
-				const businessSlug = this.getNodeParameter('businessSlug', '') as string;
+				const options = this.getNodeParameter('options', {}) as IDataObject;
+				const businessSlug = (options.businessSlug as string | undefined) ?? '';
 				const body: IDataObject = {
 					url: this.getNodeWebhookUrl('default'),
 					events: this.getNodeParameter('events', []) as string[],

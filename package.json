@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-affiliateo",
-	"version": "0.1.3",
+	"version": "0.1.4",
 	"description": "n8n nodes for Affiliateo: start workflows on new affiliates, sales, leads and invoices, and work with affiliates, customers, invoices, leads, support tickets and more",
 	"license": "MIT",
 	"homepage": "https://affiliateo.com/docs/api",

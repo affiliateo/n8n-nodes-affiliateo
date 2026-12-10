@@ -95,6 +95,11 @@ About the trigger:
 
 ## Version history
 
+### 0.1.4
+
+The Affiliateo Trigger's **Business** choice moved into **Options**. Leave it out for events of every
+business you own, as before.
+
 ### 0.1.3
 
 Fixed the steps for making an API key: it is made on the API page of the business dashboard, not in
